@@ -1,0 +1,247 @@
+/* إعدادات عامة (Typography + Colors) */
+:root{
+    --purple:#6200EE;
+    --navy:#003366;
+    --bg:#FFFFFF;
+    --text:#757575;
+    --divider:#EEEEEE;
+    --radius:24px;
+    --container:1100px;
+  }
+  
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans Arabic", "Noto Sans", sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+  }
+  
+/* حاوية المحتوى */
+  .container{
+    width:min(var(--container), calc(100% - 40px));
+    margin-inline:auto;
+  }
+  
+/* عناصر تفاعلية بشكل Pill (بدون ظلال / Flat) */
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border-radius:999px;
+    padding:10px 12px;
+    text-decoration:none;
+    color:inherit;
+    background:transparent;
+    border:1px solid var(--divider);
+  }
+  
+  .pill:hover{
+    border-color:color-mix(in oklab, var(--purple) 35%, var(--divider));
+  }
+  
+  .pill--invert{
+    color:#fff;
+    border-color:rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);
+  }
+  
+  .pill--invert:hover{
+    border-color:rgba(255,255,255,.35);
+  }
+  
+/* شريط علوي */
+  .topbar{
+    border-bottom:1px solid var(--divider);
+    background:var(--bg);
+  }
+  
+  .topbar__inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 0;
+  }
+  
+  .topbar__brand{
+    color:var(--purple);
+    letter-spacing:.18em;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+  
+/* قسم المقدمة */
+  .hero{ padding:44px 0 32px; }
+  
+  .hero__grid{
+    display:grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap:28px;
+    align-items:center;
+  }
+  
+  .eyebrow{
+    margin:0 0 10px;
+    color:var(--purple);
+    font-weight:900;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.9rem;
+  }
+  
+  .hero__name{
+    margin:0;
+    color:var(--purple);
+    font-weight:900;
+    text-transform:uppercase;
+    line-height:1.1;
+    font-size:clamp(2rem, 3vw + 1rem, 3.2rem);
+  }
+  
+  .hero__subtitle{
+    margin:14px 0 18px;
+    max-width:62ch;
+  }
+  
+/* معلومات سريعة */
+  .facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:0;
+    padding:0;
+  }
+  
+  .fact{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    border:1px solid var(--divider);
+    border-radius:999px;
+    padding:10px 14px;
+  }
+  
+  .fact dt{
+    margin:0;
+    font-weight:900;
+    color:color-mix(in oklab, var(--text) 70%, black);
+  }
+  
+  .fact dd{
+    margin:0;
+    color:var(--text);
+  }
+  
+/* صورة شخصية (بدون ظلال) */
+  .photo{
+    width:min(260px, 100%);
+    aspect-ratio: 1 / 1;
+    border-radius:28px;
+    overflow:hidden;
+    border:1px solid var(--divider);
+    margin-inline-start:auto;
+  }
+  
+  .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  
+/* القسم السفلي (Background Navy) */
+  .bottom{ padding:26px 0 44px; }
+  
+  .panel{
+    background:var(--navy);
+    border-radius: clamp(20px, 2.2vw, 30px);
+    padding:28px;
+  }
+  
+/* البطاقات */
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap:16px;
+  }
+  
+  .card{
+    border:1px solid color-mix(in oklab, white 18%, transparent);
+    border-radius: var(--radius);
+    padding:18px 16px;
+  }
+  
+  .card__title{
+    margin:0 0 12px;
+    color:#FFFFFF;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.95rem;
+  }
+  
+/* Chips */
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    border-radius:999px;
+    padding:10px 12px;
+    background:rgba(255,255,255,.08);
+    color:#FFFFFF;
+    border:1px solid rgba(255,255,255,.14);
+    font-weight:700;
+  }
+  
+/* قائمة اللغات */
+  .list{
+    margin:0;
+    padding:0 18px 0 0;
+    color:#FFFFFF;
+  }
+  
+  .list li{ margin:8px 0; }
+  
+/* تواصل */
+  .contact{
+    margin:0;
+    color:#FFFFFF;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+  }
+  
+  .contact__label{
+    opacity:.9;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-weight:900;
+    font-size:.9rem;
+  }
+  
+/* التذييل */
+  .footer{
+    border-top:1px solid rgba(255,255,255,.12);
+    margin-top:18px;
+    padding-top:14px;
+    color:rgba(255,255,255,.85);
+    font-size:.95rem;
+  }
+  
+/* استجابة للشاشات الصغيرة */
+  @media (max-width: 900px){
+    .hero__grid{ grid-template-columns:1fr; }
+    .photo{ margin-inline:0; width:min(320px, 100%); }
+    .cards{ grid-template-columns:1fr; }
+    .panel{ padding:20px; }
+  }
